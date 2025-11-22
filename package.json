@@ -1,0 +1,12 @@
+{
+  "name": "appdirect-india-ai-workshop",
+  "version": "1.0.0",
+  "description": "AppDirect India AI Workshop Event Registration SPA",
+  "private": true,
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview"
+  }
+}
+

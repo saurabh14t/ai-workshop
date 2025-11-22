@@ -5,12 +5,18 @@ FROM node:18-alpine AS frontend-builder
 
 WORKDIR /app/frontend
 
-# Copy package files
+# Copy package files first for better layer caching
 COPY frontend/package*.json ./
 RUN npm ci
 
-# Copy source code and build
+# Copy all frontend files including tsconfig files
+# This ensures tsconfig.node.json is included for the build
 COPY frontend/ ./
+
+# Verify required files exist (helpful for debugging Cloud Build issues)
+RUN ls -la tsconfig*.json || echo "Warning: tsconfig files check"
+
+# Build the application
 RUN npm run build
 
 # Stage 2: Build Backend
